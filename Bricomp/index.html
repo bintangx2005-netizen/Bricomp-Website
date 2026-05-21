@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRICOMP — Build Your Ultimate Setup</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- Swiper.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <span class="logo-text">BRI<span class="logo-accent">COMP</span></span>
+      </div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loadingBar"></div>
+      </div>
+      <p class="loading-label">Initializing System<span class="dots">...</span></p>
+    </div>
+    <canvas id="loadingParticles"></canvas>
+  </div>
+
+  <!-- ===== SCROLL PROGRESS ===== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        BRI<span class="accent">COMP</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <canvas id="heroParticles"></canvas>
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-microchip"></i>
+        <span>Premium Computer Components</span>
+      </div>
+
+      <h1 class="hero-title">
+        Build Your<br />
+        <span class="typed-wrapper">
+          <span id="typedText" class="typed-accent"></span>
+          <span class="typed-cursor">|</span>
+        </span>
+      </h1>
+
+      <p class="hero-sub">
+        Temukan komponen PC terbaik untuk gaming, workstation, dan kreativitas.
+        Kualitas premium, harga terjangkau, garansi terpercaya.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary">
+          <span>Explore Products</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#about" class="btn btn-ghost">
+          <span>Learn More</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="h-stat">
+          <span class="h-stat-num">5K+</span>
+          <span class="h-stat-label">Products</span>
+        </div>
+        <div class="h-stat-divider"></div>
+        <div class="h-stat">
+          <span class="h-stat-num">2K+</span>
+          <span class="h-stat-label">Customers</span>
+        </div>
+        <div class="h-stat-divider"></div>
+        <div class="h-stat">
+          <span class="h-stat-num">5★</span>
+          <span class="h-stat-label">Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-glow-ring"></div>
+      <div class="hero-cpu-card">
+        <div class="cpu-card-inner">
+          <div class="cpu-icon-wrap">
+            <i class="fas fa-microchip cpu-icon"></i>
+          </div>
+          <div class="cpu-lines">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cpu-badge">NEXT GEN</div>
+        </div>
+        <div class="float-chip chip-1"><i class="fas fa-memory"></i></div>
+        <div class="float-chip chip-2"><i class="fas fa-hdd"></i></div>
+        <div class="float-chip chip-3"><i class="fas fa-tv"></i></div>
+        <div class="float-chip chip-4"><i class="fas fa-keyboard"></i></div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">// WHO WE ARE</span>
+        <h2 class="section-title">About <span class="accent">BRICOMP</span></h2>
+        <p class="section-sub">Toko komponen komputer terpercaya dengan pengalaman lebih dari 5 tahun.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text" data-aos="fade-right">
+          <div class="about-story">
+            <h3>Sejarah Kami</h3>
+            <p>
+              BRICOMP didirikan pada 2019 dengan misi sederhana: menyediakan komponen komputer berkualitas tinggi
+              dengan harga yang bersahabat. Berawal dari toko kecil, kini kami telah melayani ribuan pelanggan
+              dari seluruh Indonesia.
+            </p>
+          </div>
+          <div class="about-vision">
+            <div class="vision-card">
+              <i class="fas fa-eye"></i>
+              <div>
+                <h4>Visi</h4>
+                <p>Menjadi toko komponen komputer terdepan di Indonesia dengan standar pelayanan internasional.</p>
+              </div>
+            </div>
+            <div class="vision-card">
+              <i class="fas fa-bullseye"></i>
+              <div>
+                <h4>Misi</h4>
+                <p>Menghadirkan produk original berkualitas, harga kompetitif, dan layanan purna jual terbaik.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-stats-grid" data-aos="fade-left">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+            <div class="stat-num" data-count="5000">0</div>
+            <div class="stat-plus">+</div>
+            <div class="stat-label">Products</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-num" data-count="2000">0</div>
+            <div class="stat-plus">+</div>
+            <div class="stat-label">Customers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-num" data-count="5">0</div>
+            <div class="stat-plus">+</div>
+            <div class="stat-label">Years Exp.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-headset"></i></div>
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Support</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keunggulan -->
+      <div class="advantages" data-aos="fade-up" data-aos-delay="100">
+        <div class="adv-item">
+          <i class="fas fa-shield-halved"></i>
+          <span>Garansi Resmi</span>
+        </div>
+        <div class="adv-item">
+          <i class="fas fa-truck-fast"></i>
+          <span>Free Ongkir</span>
+        </div>
+        <div class="adv-item">
+          <i class="fas fa-star"></i>
+          <span>Produk Original</span>
+        </div>
+        <div class="adv-item">
+          <i class="fas fa-rotate-left"></i>
+          <span>Easy Return</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PRODUCTS (SWIPER) ===== -->
+  <section class="featured" id="featured">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">// HOT PICKS</span>
+        <h2 class="section-title">Featured <span class="accent">Products</span></h2>
+      </div>
+
+      <div class="swiper featuredSwiper" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide">
+            <div class="featured-card">
+              <div class="fc-badge">Best Seller</div>
+              <div class="fc-icon-wrap gpu"><i class="fas fa-tv"></i></div>
+              <div class="fc-body">
+                <span class="fc-cat">GPU</span>
+                <h3>RTX 4080 Super</h3>
+                <p>16GB GDDR6X · DLSS 3.5 · Ray Tracing</p>
+                <div class="fc-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <span>(128)</span>
+                </div>
+                <div class="fc-price">
+                  <span class="price">Rp 14.500.000</span>
+                  <a href="#" class="btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="featured-card">
+              <div class="fc-badge new">New</div>
+              <div class="fc-icon-wrap cpu"><i class="fas fa-microchip"></i></div>
+              <div class="fc-body">
+                <span class="fc-cat">CPU</span>
+                <h3>Intel Core i9-14900K</h3>
+                <p>24 Core · 32 Thread · 6.0 GHz Boost</p>
+                <div class="fc-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+                  <span>(96)</span>
+                </div>
+                <div class="fc-price">
+                  <span class="price">Rp 8.200.000</span>
+                  <a href="#" class="btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="featured-card">
+              <div class="fc-badge sale">Sale</div>
+              <div class="fc-icon-wrap ram"><i class="fas fa-memory"></i></div>
+              <div class="fc-body">
+                <span class="fc-cat">RAM</span>
+                <h3>G.Skill Trident Z5 RGB</h3>
+                <p>32GB DDR5 · 6400MHz · CL32</p>
+                <div class="fc-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <span>(74)</span>
+                </div>
+                <div class="fc-price">
+                  <span class="price">Rp 2.800.000</span>
+                  <a href="#" class="btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="featured-card">
+              <div class="fc-icon-wrap ssd"><i class="fas fa-hdd"></i></div>
+              <div class="fc-body">
+                <span class="fc-cat">SSD</span>
+                <h3>Samsung 990 Pro 2TB</h3>
+                <p>PCIe 4.0 · 7.450 MB/s Read · NVMe</p>
+                <div class="fc-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <span>(201)</span>
+                </div>
+                <div class="fc-price">
+                  <span class="price">Rp 2.100.000</span>
+                  <a href="#" class="btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="featured-card">
+              <div class="fc-badge">Popular</div>
+              <div class="fc-icon-wrap kb"><i class="fas fa-keyboard"></i></div>
+              <div class="fc-body">
+                <span class="fc-cat">Keyboard</span>
+                <h3>Keychron Q1 Pro</h3>
+                <p>75% Layout · QMK/VIA · Gasket Mount</p>
+                <div class="fc-rating">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+                  <span>(55)</span>
+                </div>
+                <div class="fc-price">
+                  <span class="price">Rp 1.800.000</span>
+                  <a href="#" class="btn-sm">Buy Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">// OUR CATALOG</span>
+        <h2 class="section-title">All <span class="accent">Products</span></h2>
+        <p class="section-sub">Temukan komponen impian Anda dari koleksi kami.</p>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="product-controls" data-aos="fade-up" data-aos-delay="50">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="productSearch" placeholder="Search products..." />
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="gpu">GPU</button>
+          <button class="filter-btn" data-filter="cpu">CPU</button>
+          <button class="filter-btn" data-filter="ram">RAM</button>
+          <button class="filter-btn" data-filter="ssd">SSD</button>
+          <button class="filter-btn" data-filter="motherboard">Motherboard</button>
+          <button class="filter-btn" data-filter="keyboard">Keyboard</button>
+          <button class="filter-btn" data-filter="mouse">Mouse</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid">
+
+        <div class="product-card" data-category="gpu" data-aos="fade-up" data-aos-delay="0">
+          <div class="pc-glow"></div>
+          <div class="pc-img gpu">
+            <i class="fas fa-tv"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat gpu">GPU</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.9</span>
+              </div>
+            </div>
+            <h3 class="pc-name">RTX 4070 Ti Super</h3>
+            <p class="pc-price">Rp 11.200.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="cpu" data-aos="fade-up" data-aos-delay="50">
+          <div class="pc-glow"></div>
+          <div class="pc-img cpu">
+            <i class="fas fa-microchip"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat cpu">CPU</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.8</span>
+              </div>
+            </div>
+            <h3 class="pc-name">Ryzen 9 7950X3D</h3>
+            <p class="pc-price">Rp 9.500.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="ram" data-aos="fade-up" data-aos-delay="100">
+          <div class="pc-glow"></div>
+          <div class="pc-img ram">
+            <i class="fas fa-memory"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat ram">RAM</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.9</span>
+              </div>
+            </div>
+            <h3 class="pc-name">Corsair Vengeance 32GB</h3>
+            <p class="pc-price">Rp 1.450.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="ssd" data-aos="fade-up" data-aos-delay="150">
+          <div class="pc-glow"></div>
+          <div class="pc-img ssd">
+            <i class="fas fa-hdd"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat ssd">SSD</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>5.0</span>
+              </div>
+            </div>
+            <h3 class="pc-name">WD Black SN850X 1TB</h3>
+            <p class="pc-price">Rp 1.380.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="motherboard" data-aos="fade-up" data-aos-delay="0">
+          <div class="pc-glow"></div>
+          <div class="pc-img mb">
+            <i class="fas fa-circuit-board"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat mb">Motherboard</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.7</span>
+              </div>
+            </div>
+            <h3 class="pc-name">ASUS ROG Maximus Z790</h3>
+            <p class="pc-price">Rp 7.200.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="motherboard" data-aos="fade-up" data-aos-delay="50">
+          <div class="pc-glow"></div>
+          <div class="pc-img mb">
+            <i class="fas fa-circuit-board"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat mb">Motherboard</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.8</span>
+              </div>
+            </div>
+            <h3 class="pc-name">MSI MEG X670E ACE</h3>
+            <p class="pc-price">Rp 6.500.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="keyboard" data-aos="fade-up" data-aos-delay="100">
+          <div class="pc-glow"></div>
+          <div class="pc-img kb">
+            <i class="fas fa-keyboard"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat kb">Keyboard</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.8</span>
+              </div>
+            </div>
+            <h3 class="pc-name">Akko 5087S Ocean Star</h3>
+            <p class="pc-price">Rp 850.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="mouse" data-aos="fade-up" data-aos-delay="150">
+          <div class="pc-glow"></div>
+          <div class="pc-img mouse">
+            <i class="fas fa-computer-mouse"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat mouse">Mouse</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.9</span>
+              </div>
+            </div>
+            <h3 class="pc-name">Logitech G Pro X Superlight 2</h3>
+            <p class="pc-price">Rp 1.750.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="gpu" data-aos="fade-up" data-aos-delay="0">
+          <div class="pc-glow"></div>
+          <div class="pc-img gpu">
+            <i class="fas fa-tv"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat gpu">GPU</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.7</span>
+              </div>
+            </div>
+            <h3 class="pc-name">RX 7900 XTX 24GB</h3>
+            <p class="pc-price">Rp 13.800.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="mouse" data-aos="fade-up" data-aos-delay="50">
+          <div class="pc-glow"></div>
+          <div class="pc-img mouse">
+            <i class="fas fa-computer-mouse"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat mouse">Mouse</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.8</span>
+              </div>
+            </div>
+            <h3 class="pc-name">Razer DeathAdder V3 Pro</h3>
+            <p class="pc-price">Rp 1.550.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="ssd" data-aos="fade-up" data-aos-delay="100">
+          <div class="pc-glow"></div>
+          <div class="pc-img ssd">
+            <i class="fas fa-hdd"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat ssd">SSD</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.9</span>
+              </div>
+            </div>
+            <h3 class="pc-name">Crucial P5 Plus 2TB</h3>
+            <p class="pc-price">Rp 1.650.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="keyboard" data-aos="fade-up" data-aos-delay="150">
+          <div class="pc-glow"></div>
+          <div class="pc-img kb">
+            <i class="fas fa-keyboard"></i>
+            <div class="pc-overlay">
+              <a href="#" class="pc-detail-btn">View Detail</a>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-top">
+              <span class="pc-cat kb">Keyboard</span>
+              <div class="pc-rating">
+                <i class="fas fa-star"></i><span>4.6</span>
+              </div>
+            </div>
+            <h3 class="pc-name">HyperX Alloy Origins 65</h3>
+            <p class="pc-price">Rp 1.100.000</p>
+            <button class="pc-btn">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No results -->
+      <div class="no-results" id="noResults" style="display:none;">
+        <i class="fas fa-search"></i>
+        <p>No products found.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">// WHAT WE DO</span>
+        <h2 class="section-title">Our <span class="accent">Services</span></h2>
+        <p class="section-sub">Lebih dari sekadar toko — kami adalah mitra build PC Anda.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="svc-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+          <h3>Custom PC Build</h3>
+          <p>Rakit PC impian Anda bersama teknisi berpengalaman kami. Dari gaming PC hingga workstation profesional.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="svc-icon"><i class="fas fa-arrow-up-right-dots"></i></div>
+          <h3>PC Upgrade</h3>
+          <p>Tingkatkan performa PC lama Anda dengan komponen terbaru. Konsultasi gratis sebelum upgrade.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="svc-icon"><i class="fas fa-broom"></i></div>
+          <h3>Cleaning Service</h3>
+          <p>Bersihkan debu dan thermal paste lama untuk performa optimal dan umur komponen lebih panjang.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="240">
+          <div class="svc-icon"><i class="fas fa-comments"></i></div>
+          <h3>Free Consultation</h3>
+          <p>Tidak yakin harus beli apa? Tim ahli kami siap membantu Anda memilih komponen yang tepat.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="320">
+          <div class="svc-icon"><i class="fas fa-gamepad"></i></div>
+          <h3>Gaming Setup</h3>
+          <p>Setup gaming lengkap: monitor, keyboard, mouse, headset, dan lighting yang selaras dan keren.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="svc-icon"><i class="fas fa-truck-fast"></i></div>
+          <h3>Fast Delivery</h3>
+          <p>Pengiriman cepat ke seluruh Indonesia. Same-day delivery tersedia untuk area Semarang dan sekitarnya.</p>
+          <a href="#contact" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">// CUSTOMER REVIEWS</span>
+        <h2 class="section-title">What They <span class="accent">Say</span></h2>
+      </div>
+
+      <div class="swiper testimonialSwiper" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testi-text">
+                "BRICOMP is the best! Beli RTX 4080 Super disini, packaging sangat aman dan produk 100% original. 
+                Harga juga lebih murah dibanding toko lain. Highly recommended!"
+              </p>
+              <div class="testi-author">
+                <div class="testi-avatar">AR</div>
+                <div class="testi-info">
+                  <strong>Aldo Rizky</strong>
+                  <span>PC Enthusiast · Semarang</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testi-text">
+                "Udah langganan BRICOMP dari 2021. Pelayanannya selalu ramah, responsif, dan mau ngasih rekomendasi 
+                jujur. Nggak pernah kecewa sama sekali!"
+              </p>
+              <div class="testi-author">
+                <div class="testi-avatar">SR</div>
+                <div class="testi-info">
+                  <strong>Sinta Rahma</strong>
+                  <span>Content Creator · Jakarta</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+              </div>
+              <p class="testi-text">
+                "Minta tolong build PC workstation buat editing video 4K. Hasilnya luar biasa! Team BRICOMP 
+                ngerti banget kebutuhan saya. Pasti balik lagi untuk upgrade nanti."
+              </p>
+              <div class="testi-author">
+                <div class="testi-avatar">BF</div>
+                <div class="testi-info">
+                  <strong>Bagas Firmansyah</strong>
+                  <span>Video Editor · Yogyakarta</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testi-text">
+                "Keyboard Keychron yang saya beli di BRICOMP berkualitas banget, pengiriman cepat, 
+                dan ada garansi resmi. Customer service juga fast response. Top banget!"
+              </p>
+              <div class="testi-author">
+                <div class="testi-avatar">NP</div>
+                <div class="testi-info">
+                  <strong>Nadia Putri</strong>
+                  <span>Software Engineer · Bandung</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">// GET IN TOUCH</span>
+        <h2 class="section-title">Contact <span class="accent">Us</span></h2>
+        <p class="section-sub">Ada pertanyaan? Kami siap membantu Anda 24/7.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info" data-aos="fade-right">
+          <div class="info-card">
+            <i class="fas fa-location-dot"></i>
+            <div>
+              <h4>Alamat Toko</h4>
+              <p>Jl. Teknologi No. 42, Semarang<br />Jawa Tengah, Indonesia 50132</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/6281234567890">+62 812-3456-7890</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:hello@bricomp.id">hello@bricomp.id</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h4>Jam Operasional</h4>
+              <p>Sen–Sab: 09.00 – 20.00 WIB<br />Minggu: 10.00 – 17.00 WIB</p>
+            </div>
+          </div>
+
+          <!-- Maps embed -->
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.3209!2d110.4084!3d-7.0051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMDAnMTguNCJTIDExMMKwMjQnMzAuMiJF!5e0!3m2!1sen!2sid!4v1"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="BRICOMP Location"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap" data-aos="fade-left">
+          <div class="contact-form-card">
+            <h3>Send Message</h3>
+            <div class="form-group">
+              <input type="text" id="contactName" class="form-input" placeholder=" " />
+              <label for="contactName" class="form-label">Full Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="contactEmail" class="form-input" placeholder=" " />
+              <label for="contactEmail" class="form-label">Email Address</label>
+            </div>
+            <div class="form-group">
+              <input type="text" id="contactSubject" class="form-input" placeholder=" " />
+              <label for="contactSubject" class="form-label">Subject</label>
+            </div>
+            <div class="form-group">
+              <textarea id="contactMessage" class="form-input form-textarea" placeholder=" " rows="5"></textarea>
+              <label for="contactMessage" class="form-label">Message</label>
+            </div>
+            <button class="btn btn-primary w-full" id="sendMessage">
+              <span>Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+            <div class="form-success" id="formSuccess">
+              <i class="fas fa-check-circle"></i>
+              <span>Pesan berhasil dikirim! Kami akan segera menghubungi Anda.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="footer-logo">BRI<span class="accent">COMP</span></a>
+            <p>Toko komponen komputer premium terpercaya. Kualitas terjamin, harga bersaing, layanan terbaik.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Products</h4>
+            <ul>
+              <li><a href="#">GPU / VGA</a></li>
+              <li><a href="#">Processor</a></li>
+              <li><a href="#">RAM & SSD</a></li>
+              <li><a href="#">Motherboard</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fab fa-whatsapp"></i> +62 812-3456-7890</li>
+              <li><i class="fas fa-envelope"></i> hello@bricomp.id</li>
+              <li><i class="fas fa-location-dot"></i> Semarang, Jawa Tengah</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2024 BRICOMP. All rights reserved. Made with <i class="fas fa-heart"></i> in Semarang.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
